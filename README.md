@@ -6,7 +6,7 @@ PropertyOps is an Azure-hosted property operations platform for managing propert
 
 The project combines FastAPI, PostgreSQL, Microsoft Entra ID, application-role authorization, managed identities, Azure Key Vault, Azure Private Link, Private DNS, Application Insights, GitHub Actions with Azure OIDC, Docker, and modular Bicep Infrastructure as Code.
 
-> **Deployment status:** Validated on Microsoft Azure
+> **Deployment status:** Validated on Microsoft Azure in 2026. The subscription is now disabled, so there is no live environment.
 > **Authentication:** Microsoft Entra ID
 > **Authorization:** `PropertyOps.User` and `PropertyOps.Manager`
 > **Private networking:** PostgreSQL and Key Vault Private Endpoints deployed
@@ -795,7 +795,7 @@ Both checks must pass
 
 Deployment does not run for pull-request events.
 
-## Main branch
+## Manual deployment from main
 
 ```text
 Python tests + Bicep compilation
@@ -815,7 +815,7 @@ Push commit-SHA image
 Deploy to Azure Container Apps
 ```
 
-Azure authentication uses workload identity federation rather than a long-lived client secret. Only the deployment job can request an OIDC token. Deployment runs only for non-PR events on `main` and requires both validation jobs to pass.
+Azure authentication uses workload identity federation rather than a long-lived client secret. Only the deployment job can request an OIDC token. Merging to `main` runs the tests and infrastructure checks only. Deployment is started manually from the Actions tab on `main`, with `confirm_deploy` ticked, and requires both validation jobs to pass.
 
 The infrastructure job compiles all 13 Bicep templates with pinned Bicep CLI `v0.47.16`. It requires no Azure login and does not create cloud resources. Compilation checks syntax, types and module wiring; it does not check regional quota, live access policies or deployment success.
 
