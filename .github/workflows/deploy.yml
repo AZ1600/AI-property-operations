@@ -10,6 +10,12 @@ on:
       - main
 
   workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Deploy to Azure (needs an active subscription)"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -67,7 +73,11 @@ jobs:
         run: bash scripts/validate-infra.sh
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Manual only: merging must not depend on a live Azure subscription.
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_deploy
     needs: [test, validate-infrastructure]
     runs-on: ubuntu-latest
     permissions:
